@@ -1,0 +1,17 @@
+// src/types/product.ts
+
+// Union type: status hanya boleh salah satu dari dua kata ini persis
+export type ProductStatus = 'active' | 'draft'
+
+// Interface: mendeskripsikan bentuk lengkap data satu produk
+export interface Product {
+  id: number
+  name: string
+  description: string
+  price: number
+  stock: number
+  status: ProductStatus
+  category_id: number
+  merchant_name: string
+  created_at: string
+}
