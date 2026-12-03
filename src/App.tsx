@@ -1,3 +1,5 @@
+import MerchantList from './components/MerchantList'
+import { merchants } from './data/merchants'
 import ProductList from './components/product.list'
 import { products } from './data/product'
 import './App.css'
@@ -10,8 +12,10 @@ function App() {
         <p>Menampilkan {products.length} produk pilihan lokal</p>
       </header>
 
-      {/* TODO: Render komponen ProductList dan kirimkan data products lewat props */}
       <ProductList products={products} />
+
+      <h2>Direktori Mitra UMKM</h2>
+      <MerchantList merchants={merchants} />
     </main>
   )
 }
