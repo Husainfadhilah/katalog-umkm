@@ -39,3 +39,104 @@ product-card h3 {
   color:#e53;
   font-weight:600;
 }
+.merchant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.merchant-card {
+  padding: 20px;
+  border: 1px solid #bbf7d0;
+  border-top: 6px solid #16a34a;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f0fdf4, #ffffff 45%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  color: #374151;
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.merchant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.merchant-card h3 {
+  margin: 16px 0 4px;
+  font-size: 20px;
+  color: #111827;
+}
+
+.merchant-card p {
+  margin: 8px 0;
+}
+
+/* Kota */
+.merchant-card p:nth-of-type(1) {
+  margin-top: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Rating */
+.merchant-card p:nth-of-type(2) {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Minimal order */
+.merchant-card p:nth-of-type(3) {
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+/* Toko tutup */
+.merchant-card.merchant-closed {
+  border-color: #d1d5db;
+  border-top-color: #dc2626;
+  background: #e5e7eb;
+  opacity: 0.65;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+.badge-neutral { background: #f3f4f6; color: #374151; }
+
+/* Badge Buka/Tutup lebih mencolok */
+.merchant-card .status-badge:first-child {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.merchant-card.merchant-closed .status-badge:first-child {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.promo-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 2px dashed #f97316;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.promo-box::before {
+  content: '🎉 ';
+}
