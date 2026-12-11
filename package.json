@@ -4,12 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -n web,api -c cyan,yellow \"vite\" \"json-server --watch db.json --port 3001\"",
+    "dev:web": "vite",
+    "dev:api": "json-server --watch db.json --port 3001",
+    "reset-db": "node -e \"import('node:fs').then(f => f.copyFileSync('db.seed.json', 'db.json'))\"",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "axios": "^1.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
