@@ -19,6 +19,8 @@ function App() {
       <MerchantList merchants={merchants} />
 
       <ProductCounter />
+      <UserProfile/>
+      <ContactForm/>
     </main>
   );
 }
