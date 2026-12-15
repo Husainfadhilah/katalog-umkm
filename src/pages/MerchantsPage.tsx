@@ -71,6 +71,16 @@ export default function MerchantsPage() {
     return true;
   });
 
+    const visibleCount = visibleMerchants.length;
+
+  useEffect(() => {
+    document.title = `Direktori Mitra (${visibleCount})`;
+
+    return () => {
+      document.title = "Katalog UMKM";
+    };
+  }, [visibleCount]);
+  
   if (isLoading) return <p>Sedang memuat data mitra...</p>;
   if (errorMessage) return <p role="alert">{errorMessage}</p>;
 
