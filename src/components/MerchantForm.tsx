@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import type { Merchant, MerchantFormValues } from '../types/merchant'
+import type { CreateMerchantInput, Merchant, MerchantFormValues } from '../types/merchant'
 import MerchantCard from './MerchantCard'
 
 interface MerchantFormProps {
-  onSubmitMerchant: (merchant: Omit<Merchant, 'id'>) => void
+  onSubmit: (input: CreateMerchantInput) => Promise<void>
 }
 
 type FormErrors = Partial<Record<keyof MerchantFormValues, string>>
@@ -18,9 +18,39 @@ const initialValues: MerchantFormValues = {
   agree: false,
 }
 
-export default function MerchantForm({ onSubmitMerchant }: MerchantFormProps) {
+function validate(values: MerchantFormValues): FormErrors {
+  const errors: FormErrors = {}
+  const minOrder = Number(values.min_order)
+
+  if (!values.name.trim()) errors.name = 'Nama toko wajib diisi'
+  if (!values.city.trim()) errors.city = 'Kota wajib diisi'
+  if (values.min_order.trim() === '' || Number.isNaN(minOrder) || minOrder < 0) {
+    errors.min_order = 'Minimal order harus angka 0 atau lebih'
+  }
+  if (!values.agree) errors.agree = 'Kamu harus menyetujui syarat kemitraan'
+
+  return errors
+}
+
+function toInput(values: MerchantFormValues): CreateMerchantInput {
+  const promo = values.promo_text.trim()
+
+  return {
+    name: values.name.trim(),
+    city: values.city.trim(),
+    tier: values.tier,
+    min_order: Number(values.min_order),
+    is_open: true,
+    rating: 0,
+    ...(promo ? { promo_text: promo } : {}),
+  }
+}
+
+export default function MerchantForm({ onSubmit }: MerchantFormProps) {
   const [formValues, setFormValues] = useState<MerchantFormValues>(initialValues)
   const [errors, setErrors] = useState<FormErrors>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -34,36 +64,26 @@ export default function MerchantForm({ onSubmitMerchant }: MerchantFormProps) {
     setFormValues((prev) => ({ ...prev, [name]: nextValue }))
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (isSubmitting) return
 
-    const newErrors: FormErrors = {}
-    const minOrder = Number(formValues.min_order)
-
-    if (!formValues.name.trim()) newErrors.name = 'Nama toko wajib diisi'
-    if (!formValues.city.trim()) newErrors.city = 'Kota wajib diisi'
-    if (formValues.min_order.trim() === '' || Number.isNaN(minOrder) || minOrder < 0) {
-      newErrors.min_order = 'Minimal order harus angka 0 atau lebih'
-    }
-    if (!formValues.agree) newErrors.agree = 'Kamu harus menyetujui syarat kemitraan'
-
+    const newErrors = validate(formValues)
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
 
-    const promo = formValues.promo_text.trim()
+    setIsSubmitting(true)
+    setSubmitError('')
 
-    onSubmitMerchant({
-      name: formValues.name.trim(),
-      city: formValues.city.trim(),
-      tier: formValues.tier,
-      rating: 0,
-      is_open: true,
-      min_order: minOrder,
-      ...(promo ? { promo_text: promo } : {}),
-    })
-
-    setFormValues(initialValues)
-    setErrors({})
+    try {
+      await onSubmit(toInput(formValues))
+      setFormValues(initialValues)
+    } catch (error) {
+      console.error(error)
+      setSubmitError('Gagal menyimpan mitra. Pastikan server berjalan, lalu coba lagi.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const previewMinOrder = Number(formValues.min_order)
@@ -153,7 +173,15 @@ export default function MerchantForm({ onSubmitMerchant }: MerchantFormProps) {
           {errors.agree && <p className="form-error">{errors.agree}</p>}
         </div>
 
-        <button type="submit">Daftar</button>
+        {submitError && (
+          <p role="alert" className="form-error">
+            {submitError}
+          </p>
+        )}
+
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Menyimpan...' : 'Daftar'}
+        </button>
       </form>
 
       <div className="merchant-preview">

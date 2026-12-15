@@ -35,3 +35,13 @@ export interface Product {
   created_at: string
 }
 
+export interface CreateMerchantInput {
+  name: string
+  city: string
+  tier: MerchantTier
+  min_order: number
+  promo_text?: string
+  is_open: boolean
+  rating: number
+}
+

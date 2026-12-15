@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getMerchants } from "../api/merchants";
+import { createMerchant, getMerchants } from "../api/merchants";
 import MerchantForm from "../components/MerchantForm";
 import MerchantList from "../components/MerchantList";
-import type { Merchant } from "../types/merchant";
+import type { CreateMerchantInput, Merchant } from "../types/merchant";
 
 type StatusFilter = "semua" | "buka" | "tutup";
 
@@ -51,9 +51,9 @@ export default function MerchantsPage() {
     };
   }, []);
 
-  // Sementara hanya masuk ke state. Diganti POST di Tahap 5.
-  const handleAddMerchant = (merchant: Omit<Merchant, "id">) => {
-    setMerchants((current) => [...current, { ...merchant, id: Date.now() }]);
+  const handleAddMerchant = async (input: CreateMerchantInput) => {
+    const newMerchant = await createMerchant(input);
+    setMerchants((current) => [...current, newMerchant]);
   };
 
   const toggleFavorite = (id: number) => {
@@ -71,7 +71,7 @@ export default function MerchantsPage() {
     return true;
   });
 
-    const visibleCount = visibleMerchants.length;
+  const visibleCount = visibleMerchants.length;
 
   useEffect(() => {
     document.title = `Direktori Mitra (${visibleCount})`;
@@ -80,13 +80,13 @@ export default function MerchantsPage() {
       document.title = "Katalog UMKM";
     };
   }, [visibleCount]);
-  
+
   if (isLoading) return <p>Sedang memuat data mitra...</p>;
   if (errorMessage) return <p role="alert">{errorMessage}</p>;
 
   return (
     <>
-      <MerchantForm onSubmitMerchant={handleAddMerchant} />
+      <MerchantForm onSubmit={handleAddMerchant} />
 
       <div className="merchant-filters">
         {filterOptions.map((option) => (
