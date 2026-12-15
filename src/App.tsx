@@ -1,21 +1,9 @@
-// src/App.tsx
-import { useState } from "react";
-import MerchantForm from "./components/MerchantForm";
-import MerchantList from "./components/MerchantList";
 import ProductCounter from "./components/ProductCounter";
-import { merchants as initialMerchants } from "./data/merchants";
-import ProductsPage from "./pages/ProductsPage";
 import SimpleFormPreview from "./components/SimpleFormPreview";
-import type { Merchant } from "./types/merchant";
+import MerchantsPage from "./pages/MerchantsPage";
+import ProductsPage from "./pages/ProductsPage";
 
 function App() {
-  const [merchants, setMerchants] = useState<Merchant[]>(initialMerchants);
-
-  const handleAddMerchant = (merchant: Omit<Merchant, "id">) => {
-    const newMerchant: Merchant = { ...merchant, id: Date.now() };
-    setMerchants((prev) => [...prev, newMerchant]);
-  };
-
   return (
     <main
       style={{ maxWidth: "1000px", margin: "0 auto", padding: "24px 16px" }}
@@ -26,11 +14,8 @@ function App() {
       </header>
 
       <ProductsPage />
-
-      <MerchantForm onSubmitMerchant={handleAddMerchant} />
-      <MerchantList merchants={merchants} />
-
-      <ProductCounter/>
+      <MerchantsPage />
+      <ProductCounter />
       <SimpleFormPreview />
     </main>
   );
