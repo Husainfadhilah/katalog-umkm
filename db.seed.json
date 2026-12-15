@@ -1,21 +1,9 @@
 {
     "categories": [
-        {
-            "id": 1,
-            "name": "Kuliner"
-        },
-        {
-            "id": 2,
-            "name": "Kerajinan"
-        },
-        {
-            "id": 3,
-            "name": "Fashion"
-        },
-        {
-            "id": 4,
-            "name": "Pertanian"
-        }
+        { "id": 1, "name": "Kuliner" },
+        { "id": 2, "name": "Kerajinan" },
+        { "id": 3, "name": "Fashion" },
+        { "id": 4, "name": "Pertanian" }
     ],
     "products": [
         {
@@ -84,5 +72,58 @@
             "merchant_name": "Tani Makmur",
             "created_at": "2026-03-05T08:15:00Z"
         }
+    ],
+    "merchants": [
+        { "id": 1,
+         "name": "Dapur Bu Sari",
+         "city": "Semarang",
+         "tier": "unggulan",
+         "min_order": 0,
+         "promo_text": "Beli 5 gratis 1", 
+         "is_open": true, 
+         "rating": 4.8 
+    },
+        { "id": 2,
+         "name": "Kue Mbak Rina",
+         "city": "Yogyakarta",
+         "tier": "reguler",
+         "min_order": 35000,
+         "is_open": false,
+         "rating": 4.2
+     },
+        { "id": 3,
+         "name": "Anyaman Nusa",
+         "city": "Denpasar",
+         "tier": "verified",
+         "min_order": 100000,
+         "promo_text": "Gratis ongkir",
+         "is_open": true,
+         "rating": 4.7
+     },
+        { "id": 4,
+         "name": "Butik Kirana",
+         "city": "Solo",
+         "tier": "reguler",
+         "min_order": 50000,
+         "promo_text": "Diskon 10%",
+         "is_open": false,
+         "rating": 4.0
+     },
+        { "id": 5, "name": "Tani Makmur",
+         "city": "Malang",
+         "tier": "verified",
+         "min_order": 75000,
+         "is_open": true,
+         "rating": 4.6
+     },
+        { "id": 6,
+         "name": "Kopi Senja",
+         "city": "Bandung",
+         "tier": "unggulan", 
+         "min_order": 25000,
+         "promo_text": "Cashback Rp5.000",
+         "is_open": true,
+         "rating": 4.5
+         }
     ]
 }
