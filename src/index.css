@@ -140,3 +140,57 @@ product-card h3 {
 .promo-box::before {
   content: '🎉 ';
 }
+/* Form pendaftaran mitra */
+.merchant-form-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  margin: 24px 0;
+}
+
+.merchant-form {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.merchant-preview {
+  flex: 1 1 260px;
+}
+
+.merchant-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.merchant-form input:not([type='checkbox']),
+.merchant-form select,
+.merchant-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.merchant-form input[type='checkbox'] + label {
+  display: inline;
+  margin-left: 6px;
+}
+
+.form-error {
+  margin: 4px 0 0;
+  color: red;
+  font-size: 0.85rem;
+}
+
+.merchant-form input.input-invalid {
+  border: 1px solid red;
+}
+
+.merchant-form input[type='checkbox'].input-invalid {
+  outline: 2px solid red;
+}
