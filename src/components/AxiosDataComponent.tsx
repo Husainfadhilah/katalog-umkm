@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios'; // Import axios
 
 function AxiosDataComponent() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<{ name: string; email: string; phone: string } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -12,7 +12,7 @@ function AxiosDataComponent() {
         const response = await axios.get('https://jsonplaceholder.typicode.com/users/1');
         setData(response.data); // Axios otomatis mengurai JSON
       } catch (err) {
-        setError(err);
+        setError(err as Error);
       } finally {
         setLoading(false);
       }
@@ -27,9 +27,9 @@ function AxiosDataComponent() {
   return (
     <div>
       <h2>Data dari Axios</h2>
-      <h3>{data.name}</h3>
-      <p>Email: {data.email}</p>
-      <p>Telepon: {data.phone}</p>
+      <h3>{data?.name}</h3>
+      <p>Email: {data?.email}</p>
+      <p>Telepon: {data?.phone}</p>
     </div>
   );
 }

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 function AbortFetchComponent() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<{ title: string; body: string } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const abortController = new AbortController(); // Buat AbortController
@@ -18,10 +18,10 @@ function AbortFetchComponent() {
         const result = await response.json();
         setData(result);
       } catch (err) {
-        if (err.name === 'AbortError') {
+        if (err instanceof Error && err.name === 'AbortError') {
           console.log('Fetch dibatalkan');
         } else {
-          setError(err);
+          setError(err as Error);
         }
       } finally {
         setLoading(false);
@@ -43,8 +43,8 @@ function AbortFetchComponent() {
   return (
     <div>
       <h2>Data dari Fetch API (dengan AbortController)</h2>
-      <h3>{data.title}</h3>
-      <p>{data.body}</p>
+      <h3>{data?.title}</h3>
+      <p>{data?.body}</p>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 
 function ContactForm() {
   const [formData, setFormData] = useState({
@@ -7,7 +7,7 @@ function ContactForm() {
     email: ''
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prevFormData => ({
       ...prevFormData, // Salin semua properti yang ada
@@ -15,7 +15,7 @@ function ContactForm() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log('Data yang disubmit:', formData);
     alert(`Terima kasih, ${formData.firstName}! Data Anda telah disubmit.`);

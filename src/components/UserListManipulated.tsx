@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function UserListManipulated() {
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<{ id: number; name: string; email: string; city: string }[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get('https://jsonplaceholder.typicode.com/users');
+        const response = await axios.get<{ id: number; name: string; email: string; address: { city: string } }[]>('https://jsonplaceholder.typicode.com/users');
         // Manipulasi data: hanya ambil nama dan email, lalu filter
         const processedUsers = response.data
           .map(user => ({
@@ -22,7 +22,7 @@ function UserListManipulated() {
 
         setUsers(processedUsers);
       } catch (err) {
-        setError(err);
+        setError(err as Error);
       } finally {
         setLoading(false);
       }

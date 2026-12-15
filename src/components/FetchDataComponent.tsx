@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 function FetchDataComponent() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<{ title: string; body: string } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -15,7 +15,7 @@ function FetchDataComponent() {
         const result = await response.json();
         setData(result);
       } catch (err) {
-        setError(err);
+        setError(err as Error);
       } finally {
         setLoading(false);
       }
@@ -30,8 +30,8 @@ function FetchDataComponent() {
   return (
     <div>
       <h2>Data dari Fetch API</h2>
-      <h3>{data.title}</h3>
-      <p>{data.body}</p>
+      <h3>{data?.title}</h3>
+      <p>{data?.body}</p>
     </div>
   );
 }

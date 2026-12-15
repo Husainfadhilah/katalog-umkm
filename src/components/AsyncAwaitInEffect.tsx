@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 function AsyncAwaitInEffect() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState<{ id: number; title: string; completed: boolean }[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchTodos = async () => {
@@ -15,7 +15,7 @@ function AsyncAwaitInEffect() {
         const data = await response.json();
         setTodos(data);
       } catch (err) {
-        setError(err);
+        setError(err as Error);
       } finally {
         setLoading(false);
       }
