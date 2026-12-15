@@ -4,6 +4,8 @@ import StatusBadge from './StatusBadge'
 
 interface MerchantCardProps {
   merchant: Merchant
+  isFavorite?: boolean
+  onToggleFavorite?: (id: number) => void
 }
 
 const tierBadge: Record<MerchantTier, { label: string; variant: 'success' | 'warning' | 'neutral' }> = {
@@ -12,7 +14,7 @@ const tierBadge: Record<MerchantTier, { label: string; variant: 'success' | 'war
   reguler: { label: 'Reguler', variant: 'neutral' },
 }
 
-function MerchantCard({ merchant }: MerchantCardProps) {
+function MerchantCard({ merchant, isFavorite = false, onToggleFavorite }: MerchantCardProps) {
   const tier = tierBadge[merchant.tier]
 
   return (
@@ -22,6 +24,17 @@ function MerchantCard({ merchant }: MerchantCardProps) {
         variant={merchant.is_open ? 'success' : 'danger'}
       />
       <StatusBadge label={tier.label} variant={tier.variant} />
+
+      {onToggleFavorite && (
+        <button
+          type="button"
+          className={isFavorite ? 'favorite-btn favorite-active' : 'favorite-btn'}
+          onClick={() => onToggleFavorite(merchant.id)}
+          aria-label={isFavorite ? 'Hapus dari favorit' : 'Tambah ke favorit'}
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
+      )}
 
       <h3>{merchant.name}</h3>
       <p>{merchant.city}</p>

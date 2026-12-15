@@ -3,13 +3,12 @@ import MerchantCard from './MerchantCard'
 
 interface MerchantListProps {
   merchants: Merchant[]
+  favoriteIds: number[]
+  onToggleFavorite: (id: number) => void
+  emptyMessage: string
 }
 
-function MerchantList({ merchants }: MerchantListProps) {
-  if (merchants.length === 0) {
-    return <p>Belum ada mitra UMKM yang terdaftar.</p>
-  }
-
+function MerchantList({ merchants, favoriteIds, onToggleFavorite, emptyMessage }: MerchantListProps) {
   const openCount = merchants.filter((merchant) => merchant.is_open).length
 
   return (
@@ -17,11 +16,21 @@ function MerchantList({ merchants }: MerchantListProps) {
       <p>
         Menampilkan {merchants.length} mitra ({openCount} sedang buka)
       </p>
-      <div className="merchant-list">
-        {merchants.map((merchant) => (
-          <MerchantCard key={merchant.id} merchant={merchant} />
-        ))}
-      </div>
+
+      {merchants.length === 0 ? (
+        <p>{emptyMessage}</p>
+      ) : (
+        <div className="merchant-list">
+          {merchants.map((merchant) => (
+            <MerchantCard
+              key={merchant.id}
+              merchant={merchant}
+              isFavorite={favoriteIds.includes(merchant.id)}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

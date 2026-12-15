@@ -4,10 +4,26 @@ import MerchantForm from "../components/MerchantForm";
 import MerchantList from "../components/MerchantList";
 import type { Merchant } from "../types/merchant";
 
+type StatusFilter = "semua" | "buka" | "tutup";
+
+const filterOptions: { value: StatusFilter; label: string }[] = [
+  { value: "semua", label: "Semua" },
+  { value: "buka", label: "Buka" },
+  { value: "tutup", label: "Tutup" },
+];
+
+const emptyMessages: Record<StatusFilter, string> = {
+  semua: "Belum ada mitra UMKM yang terdaftar.",
+  buka: "Tidak ada mitra yang sedang buka.",
+  tutup: "Tidak ada mitra yang sedang tutup.",
+};
+
 export default function MerchantsPage() {
   const [merchants, setMerchants] = useState<Merchant[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("semua");
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
 
   useEffect(() => {
     let ignore = false;
@@ -40,13 +56,51 @@ export default function MerchantsPage() {
     setMerchants((current) => [...current, { ...merchant, id: Date.now() }]);
   };
 
+  const toggleFavorite = (id: number) => {
+    setFavoriteIds((current) =>
+      current.includes(id)
+        ? current.filter((favoriteId) => favoriteId !== id)
+        : [...current, id],
+    );
+  };
+
+  // Dihitung saat render, bukan disimpan di state
+  const visibleMerchants = merchants.filter((merchant) => {
+    if (statusFilter === "buka") return merchant.is_open;
+    if (statusFilter === "tutup") return !merchant.is_open;
+    return true;
+  });
+
   if (isLoading) return <p>Sedang memuat data mitra...</p>;
   if (errorMessage) return <p role="alert">{errorMessage}</p>;
 
   return (
     <>
       <MerchantForm onSubmitMerchant={handleAddMerchant} />
-      <MerchantList merchants={merchants} />
+
+      <div className="merchant-filters">
+        {filterOptions.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={
+              option.value === statusFilter ? "filter-btn filter-active" : "filter-btn"
+            }
+            onClick={() => setStatusFilter(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
+      <p>Favorit: {favoriteIds.length} mitra</p>
+
+      <MerchantList
+        merchants={visibleMerchants}
+        favoriteIds={favoriteIds}
+        onToggleFavorite={toggleFavorite}
+        emptyMessage={emptyMessages[statusFilter]}
+      />
     </>
   );
 }
