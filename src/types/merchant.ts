@@ -19,3 +19,19 @@ export interface MerchantFormValues {
   promo_text: string
   agree: boolean
 }
+
+export type statusProduct = 'open'|'closed'
+
+export interface Product {
+  id: number
+  sku: string // Kolom tambahan kode unik barang
+  name: string
+  description: string
+  price: number
+  stock: number
+  status: statusProduct
+  category_id: number
+  merchant_name: string
+  created_at: string
+}
+

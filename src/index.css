@@ -1,3 +1,32 @@
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+}
+.product-card {
+  border: 1px solid #e228f0;
+  border-radius: 10px;
+  padding: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+.product-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #1a202c;
+}
+.product-card p {
+  margin: 6px 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
 .product.list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minimax(260px,1fr));
@@ -193,4 +222,35 @@ product-card h3 {
 
 .merchant-form input[type='checkbox'].input-invalid {
   outline: 2px solid red;
+}
+/* Form tambah produk */
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+}
+
+.product-form label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product-form input,
+.product-form select,
+.product-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.product-form button {
+  align-self: flex-start;
+  padding: 8px 16px;
 }
