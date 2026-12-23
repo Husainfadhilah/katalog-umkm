@@ -1,23 +1,25 @@
-import { useState } from 'react';
+// src/components/ContactForm.tsx
+import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
 function ContactForm() {
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: ''
+    firstName: "",
+    lastName: "",
+    email: "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prevFormData => ({
+    setFormData((prevFormData) => ({
       ...prevFormData, // Salin semua properti yang ada
-      [name]: value     // Timpa properti yang berubah
+      [name]: value, // Timpa properti yang berubah
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('Data yang disubmit:', formData);
+    console.log("Data yang disubmit:", formData);
     alert(`Terima kasih, ${formData.firstName}! Data Anda telah disubmit.`);
   };
 

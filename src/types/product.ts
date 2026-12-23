@@ -16,3 +16,26 @@ export interface Product {
   merchant_name: string
   created_at: string
 }
+
+export interface CreateProductInput {
+  name: string
+  description: string
+  price: number
+  sku:string
+  stock: number
+  status: ProductStatus
+  category_id: number
+  merchant_name: string
+}
+
+export type UpdateProductInput = Partial<Product>;
+
+// export interface updateProductInput{
+//   name?: string
+//   description?: string
+//   price?: number
+//   stock?: number
+//   status?: ProductStatus
+//   category_id?: number
+//   merchant_name?: string
+// }
