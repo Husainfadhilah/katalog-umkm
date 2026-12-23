@@ -4,6 +4,7 @@ import ProductCounter from "./components/ProductCounter";
 import UserProfile from "./components/UserProfile";
 import MerchantsPage from "./pages/MerchantPage"; // sesuaikan dengan nama file
 import ProductsPage from "./pages/ProductsPage";
+import SimpleFormPreview from "./components/SimpleFormPreview";
 
 function App() {
   return (
@@ -22,6 +23,8 @@ function App() {
       <ProductCounter />
       <UserProfile />
       <ContactForm />
+      <ProductCounter/>
+      <SimpleFormPreview />
     </main>
   );
 }
