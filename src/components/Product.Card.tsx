@@ -1,5 +1,7 @@
 import type { Product } from "../types/product";
 import { formatRupiah } from "../utils/format";
+import { Link } from 'react-router-dom'
+
 interface ProductCardProps {
     product: Product
 }
@@ -10,7 +12,11 @@ function ProductCard({ product }: ProductCardProps) {
 
     return (
         <article className="product-card">
-            <h3>{product.name}</h3>
+            <h3>
+            <Link to={`/products/${product.id}`} style={{ textDecoration: 'none', color: '#2b6cb0' }}>
+                {product.name}
+            </Link>
+            </h3>
 
             {/* Tampilkan badge draft HANYA jika status produk bernilai 'draft' */}
             {product.status === 'draft' && <span className="badge">Draft</span>}
@@ -33,6 +39,8 @@ function ProductCard({ product }: ProductCardProps) {
             <p className="product-sku">
                 <small>Kode SKU: {product.sku}</small>            
             </p>
+
+            
         </article>
     )
 }

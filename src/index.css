@@ -1,142 +1,584 @@
-.product.list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minimax(260px,1fr));
-  gap:16px;
-  padding: 16px 0;
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Core Surfaces & Neutrals */
+  --bg-canvas: #f5f7f8;
+  --bg-subtle: #eef1f4;
+  --surface-card: #ffffff;
+
+  /* Ink & Typography Colors */
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #0f766e;
+  --accent-hover: #0d5f59;
+  --accent-soft: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --accent-ring: rgba(15, 118, 110, 0.16);
+
+  --amber-primary: #d97706;
+  --amber-ink: #92400e;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+
+  --danger-ink: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Font Families */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 26px -8px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
 }
-.product-card{
-  border: 1px solid #e228f0;
-  border-radius: 10px;
-  padding:18px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0,0.06);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-.product-card:hover{
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
-product-card h3 {
-  margin: 0 0 8px;
-  font-size:1.15rem;
-  color:#1a202c
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding-bottom: 56px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(ellipse 80% 35% at 50% -6%, rgba(15, 118, 110, 0.08), transparent);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.product-card p{
-  margin: 6px 0;
-  color:#4a5568;
-  font-size:0.9rem;
-  line-height: 1.45;
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
 }
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Masthead Header & Navigation
+   ========================================================================== */
+
+main > header {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 92% 18%, rgba(45, 212, 191, 0.2), transparent 45%),
+    linear-gradient(135deg, #0f172a 0%, #132d35 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.32);
+  color: #f8fafc;
+}
+
+main > header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 65%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 65%);
+  pointer-events: none;
+}
+
+main > header h1 {
+  position: relative;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+main > header p {
+  position: relative;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+main > header nav {
+  position: relative;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 18px;
+}
+
+main > header nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  font-size: 0.875rem;
   font-weight: 600;
-  background: #4a5568;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
 }
-.stock-warning{
-  color:#e53;
-  font-weight:600;
+
+main > header nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
 }
+
+main > header nav a:focus-visible {
+  outline-color: #5eead4;
+}
+
+/* ==========================================================================
+   Page Headings, Sections & Feedback States
+   ========================================================================== */
+
+main > section > p:first-child,
+main > div > section > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+main > div > h2 {
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* About Page Card */
+main > div:not(:has(.merchant-list)) {
+  padding: 28px 30px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+main > div:not(:has(.merchant-list)) > p {
+  max-width: 60ch;
+  margin-bottom: 20px;
+  font-size: 0.975rem;
+  color: var(--ink-secondary);
+}
+
+main > div:not(:has(.merchant-list)) > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+main > div:not(:has(.merchant-list)) > a:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 12px -2px rgba(15, 118, 110, 0.35);
+}
+
+.loading-state,
+.error-state {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+.loading-state {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-xs);
+}
+
+.error-state {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-ink);
+}
+
+/* ==========================================================================
+   Product Grid & Cards
+   ========================================================================== */
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card h3 {
+  font-size: 1.075rem;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+/* Description */
+.product-card p:nth-of-type(1) {
+  flex: 1;
+  margin-bottom: 16px;
+  font-size: 0.8875rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Price */
+.product-card p:nth-of-type(2) {
+  margin-bottom: 10px;
+}
+
+.product-card p:nth-of-type(2) strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--accent-primary);
+}
+
+/* Stock */
+.product-card p:nth-of-type(3) {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.product-card p.stock.warning,
+.product-card p.stock-warning,
+.stock-warning {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  border: 1px solid var(--danger-border);
+}
+
+/* Merchant Footer & SKU */
+.product-card p:nth-of-type(4) {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.product-card p:nth-of-type(4) small {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.product-sku {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.product-sku small {
+  font-size: inherit;
+}
+
+/* ==========================================================================
+   Merchant Directory & Cards
+   ========================================================================== */
+
 .merchant-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+  gap: 18px;
 }
 
 .merchant-card {
+  display: block;
   padding: 20px;
-  border: 1px solid #bbf7d0;
-  border-top: 6px solid #16a34a;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #f0fdf4, #ffffff 45%);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  color: #374151;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--ink-secondary);
   text-align: left;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .merchant-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .merchant-card h3 {
-  margin: 16px 0 4px;
-  font-size: 20px;
-  color: #111827;
+  margin: 14px 0 4px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
 }
 
-.merchant-card p {
-  margin: 8px 0;
-}
-
-/* Kota */
+/* City */
 .merchant-card p:nth-of-type(1) {
-  margin-top: 0;
-  font-size: 14px;
-  color: #6b7280;
+  margin-bottom: 14px;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
 }
 
 /* Rating */
 .merchant-card p:nth-of-type(2) {
-  font-size: 18px;
+  margin-bottom: 12px;
+  font-size: 0.975rem;
   font-weight: 700;
-  color: #111827;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
 }
 
 /* Minimal order */
 .merchant-card p:nth-of-type(3) {
   padding-top: 12px;
-  border-top: 1px solid #e5e7eb;
-  font-size: 14px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
 }
 
-/* Toko tutup */
+/* Closed Merchant State */
 .merchant-card.merchant-closed {
-  border-color: #d1d5db;
-  border-top-color: #dc2626;
-  background: #e5e7eb;
-  opacity: 0.65;
+  background: #f8fafc;
+  border-color: var(--border-subtle);
 }
 
+.merchant-card.merchant-closed h3,
+.merchant-card.merchant-closed p:nth-of-type(2) {
+  color: var(--ink-muted);
+}
+
+.merchant-card.merchant-closed:hover {
+  transform: none;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Status & Tier Badges */
 .status-badge {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
-.badge-success { background: #dcfce7; color: #166534; }
-.badge-warning { background: #fef3c7; color: #92400e; }
-.badge-danger  { background: #fee2e2; color: #991b1b; }
-.badge-neutral { background: #f3f4f6; color: #374151; }
-
-/* Badge Buka/Tutup lebih mencolok */
-.merchant-card .status-badge:first-child {
-  background: #16a34a;
-  color: #ffffff;
+.badge-success {
+  background: var(--accent-soft);
+  color: #065f46;
+  border: 1px solid var(--accent-border);
 }
 
-.merchant-card.merchant-closed .status-badge:first-child {
-  background: #dc2626;
-  color: #ffffff;
+.badge-warning {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
 }
 
+.badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  border: 1px solid var(--danger-border);
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.merchant-card .status-badge:first-child::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Promo Banner */
 .promo-box {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: 2px dashed #f97316;
-  border-radius: 10px;
-  background: #fff7ed;
-  color: #9a3412;
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--amber-border);
+  border-left: 3px solid var(--amber-primary);
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-size: 0.825rem;
   font-weight: 600;
 }
 
 .promo-box::before {
-  content: '🎉 ';
+  content: '';
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/%3E%3Cline x1='7' y1='7' x2='7.01' y2='7'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/%3E%3Cline x1='7' y1='7' x2='7.01' y2='7'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Counter Box (App.tsx compatibility) */
+.counter-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.counter-box button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.counter-box button:hover {
+  background: var(--bg-subtle);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  main > header {
+    padding: 22px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  main > div:not(:has(.merchant-list)) {
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

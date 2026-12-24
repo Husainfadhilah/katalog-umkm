@@ -6,3 +6,7 @@ import  fetchJson from './http'
 export function getProducts(): Promise<Product[]> {
   return fetchJson<Product[]>('/products')
 }
+
+export function getProduct(id: number): Promise<Product> {
+  return fetchJson<Product>(`/products/${id}`)
+}
