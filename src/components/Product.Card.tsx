@@ -1,3 +1,6 @@
+import type { Product } from "../types/product";
+import { formatRupiah } from "../utils/format";
+import { Link } from 'react-router-dom'
 // src/components/ProductCard.tsx
 import { useState } from 'react'
 import type { Product } from '../types/product'
@@ -11,6 +14,20 @@ interface ProductCardProps {
   onSave: (id: number, input: UpdateProductInput) => Promise<void>
 }
 
+function ProductCard({ product }: ProductCardProps) {
+    // TODO 1: Tentukan apakah produk kehabisan stok (true jika stock === 0)
+    const isOutOfStock = product.stock === 0
+
+    return (
+        <article className="product-card">
+            <h3>
+            <Link to={`/products/${product.id}`} style={{ textDecoration: 'none', color: '#2b6cb0' }}>
+                {product.name}
+            </Link>
+            </h3>
+
+            {/* Tampilkan badge draft HANYA jika status produk bernilai 'draft' */}
+            {product.status === 'draft' && <span className="badge">Draft</span>}
 function ProductCard({ product, onDelete, onSave }: ProductCardProps) {
   // State lokal untuk menentukan apakah kartu ini sedang dalam mode edit
   const [isEditing, setIsEditing] = useState<boolean>(false)
@@ -59,6 +76,16 @@ function ProductCard({ product, onDelete, onSave }: ProductCardProps) {
         <small>UMKM: {product.merchant_name}</small>
       </p>
 
+            <p>
+                <small>UMKM: {product.merchant_name}</small>
+            </p>
+            <p className="product-sku">
+                <small>Kode SKU: {product.sku}</small>            
+            </p>
+
+            
+        </article>
+    )
       {/* Tombol Aksi Edit & Hapus */}
       <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
         <button type="button" onClick={() => setIsEditing(true)}>
