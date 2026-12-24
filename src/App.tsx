@@ -1,8 +1,10 @@
 // src/App.tsx
-import MerchantList from "./components/MerchantList";
+import ContactForm from "./components/ContactForm";
 import ProductCounter from "./components/ProductCounter";
-import { merchants } from "./data/merchants";
+import UserProfile from "./components/UserProfile";
+import MerchantsPage from "./pages/MerchantPage"; // sesuaikan dengan nama file
 import ProductsPage from "./pages/ProductsPage";
+import SimpleFormPreview from "./components/SimpleFormPreview";
 
 function App() {
   return (
@@ -16,10 +18,13 @@ function App() {
 
       <ProductsPage />
 
-      <MerchantList merchants={merchants} />
+      <MerchantsPage />
 
       <ProductCounter />
-    
+      <UserProfile />
+      <ContactForm />
+      <ProductCounter/>
+      <SimpleFormPreview />
     </main>
   );
 }
